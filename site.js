@@ -102,6 +102,10 @@ if (CONTATO.whatsapp) {
   elo(zap('Olá! Vim pelo site da Di Mogano.'), ddd ? `WhatsApp\n(${ddd}) ${p1}-${p2}` : 'WhatsApp');
 }
 if (CONTATO.instagram) elo(`https://www.instagram.com/${CONTATO.instagram}/`, `@${CONTATO.instagram}`);
-if (CONTATO.email) elo(`mailto:${CONTATO.email}`, CONTATO.email);
+if (CONTATO.email) {
+  elo(`mailto:${CONTATO.email}`, CONTATO.email.split('@')[0] + '@');
+  // no celular o e-mail pode quebrar depois do @
+  $('#contatos').lastChild.append(document.createElement('wbr'), CONTATO.email.split('@')[1]);
+}
 $('#onde').textContent = CONTATO.endereco;
 }

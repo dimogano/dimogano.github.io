@@ -147,7 +147,7 @@ footer .w{width:100%;fill:currentColor}
 .cols h3{font-size:20px;margin-bottom:8px}
 .cols a{display:block;width:fit-content;padding:8px 0;text-underline-offset:4px;text-decoration-thickness:1px}
 .cols nav a{text-decoration:none}.cols nav a:hover{text-decoration:underline}
-#contatos a{white-space:pre}
+#contatos a{white-space:pre-line}
 @media(max-width:1080px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 address{font-style:normal;white-space:pre-line;padding-top:8px}
 .fim{max-width:none;margin-top:40px;padding-top:20px;border-top:1px solid #fdfcef4d;font-size:15px}
@@ -217,3 +217,16 @@ footer .w.espera path{transform:translateY(105%)}
 @keyframes aproxima{from{transform:translateY(-24%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}
+
+/* ajustes de tela */
+@media(max-width:1180px){
+  #pede-guia{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #pede-guia .bt{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:600px){#pede-guia{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){
+  header .bt{white-space:nowrap}
+  .longo{display:none}
+  header .bt{text-transform:capitalize}
+  .cartao .bt{padding-inline:8px;white-space:nowrap;margin-right:36px}
+}
